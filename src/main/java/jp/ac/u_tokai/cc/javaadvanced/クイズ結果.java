@@ -24,16 +24,29 @@ public class クイズ結果 {
 
     /**
  　　* 総正解数を追加する
+ 　　*@throws IllegalStateException 事後条件が満たされない場合
  　　*/
     public void 総正解数を追加する() {
+        final int beforeTotal = 総正解数 + 総誤答数;
+        final int beforeCorrect = 総正解数;
         総正解数++;
+        if (総正解数 != beforeCorrect + 1 || 総正解数 + 総誤答数 != beforeTotal + 1) {
+            throw new IllegalStateException("事後条件が満たされていません");
+        }
     }
+
 
     /**
      * 総誤答数を追加する
+     * @throws IllegalStateException 事後条件が満たされない場合
      */
     public void 総誤答数を追加する() {
+        final int beforeTotal = 総正解数 + 総誤答数;
+        final int beforeIncorrect = 総誤答数;
         総誤答数++;
+        if (総誤答数 != beforeIncorrect + 1 || 総正解数 + 総誤答数 != beforeTotal + 1) {
+            throw new IllegalStateException("事後条件が満たされていません");
+        }
     }
     
     /**

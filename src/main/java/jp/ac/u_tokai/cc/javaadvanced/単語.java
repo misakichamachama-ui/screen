@@ -29,13 +29,21 @@ public class 単語 {
      * コンストラクタ
      * @param 英単語 英単語
      * @param 日本語訳 日本語訳
+     * @throws IllegalArgumentException 英単語または日本語訳が不正な場合
      */
     public 単語(String 英単語, String 日本語訳) {
-        this.英単語 = 英単語;
-        this.日本語訳 = 日本語訳;
-        正解数 = 0;
-        誤答数 = 0;
+        if (英単語 == null || 英単語.isBlank()) {
+            throw new IllegalArgumentException("不正な英単語");
+        }
+        if (日本語訳 == null || 日本語訳.isBlank()) {
+            throw new IllegalArgumentException("不正な日本語訳");
+        }
+        this.英単語 = 英単語.trim();
+        this.日本語訳 = 日本語訳.trim();
+        this.正解数 = 0;
+        this.誤答数 = 0;
     }
+
 
     /**
      * 英単語を取得する

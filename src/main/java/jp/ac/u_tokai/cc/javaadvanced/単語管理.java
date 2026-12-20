@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -37,16 +38,24 @@ public class 単語管理 {
      * @param word 追加する単語
      */
     public void 単語を追加する(単語 word) {
+        if (word == null) {
+            throw new IllegalArgumentException("単語がnullです");
+        }
         単語リスト.add(word);
     }
+
 
     /**
      * 単語を削除する
      * @param word 削除する単語
      */
     public void 単語を削除する(単語 word) {
+        if (word == null) {
+            throw new IllegalArgumentException("単語がnullです");
+        }
         単語リスト.remove(word);
     }
+ 
 
     /**
      * 単語一覧を表示する
@@ -57,6 +66,15 @@ public class 単語管理 {
         }
     }
 
+    /**
+     * 外部から直接変更できない単語一覧を取得する。
+     *
+     * @return 読み取り専用の単語一覧
+     */
+    public List<単語> 単語一覧を取得する() {
+        return Collections.unmodifiableList(new ArrayList<>(単語リスト));
+    }
+    
     /**
      * 登録された単語をCSVファイルに保存する
      */
